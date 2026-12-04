@@ -1,0 +1,15 @@
+{
+  "hash": "96aadaa5",
+  "configHash": "7e89b985",
+  "lockfileHash": "e3b0c442",
+  "browserHash": "9aec01fc",
+  "optimized": {
+    "fireworks-js": {
+      "src": "../../JavaScript/C3_M1_libraries_and_modules/3_package_manager_and_console/6_lets_build_vite_fireworks/node_modules/fireworks-js/dist/index.es.js",
+      "file": "fireworks-js.js",
+      "fileHash": "ce2b6f2d",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}

@@ -1,0 +1,85 @@
+/* Universal selector - selects every single element on the page
+Not used that often but there are cases where it is useful especially
+when resetting styles, the browser comes with a bunch of styles so we can reset all the
+browser styles using the universal selector */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Element selector */
+p {
+    color: purple;
+}
+
+/* class selector */
+.tag {
+    color: orange;
+}
+
+/* ID selector */
+#featured {
+    color: gold;
+}
+
+/* attrbute selector - element[attrbute=value] 
+Say we have a form which has multiple input elements like textbox, checkbox
+so if we try and select by type we kinda select all of them
+so we can use the attribute selector if we want to select one of em
+
+For example
+*/
+
+input[type="number"]{
+    background-color: aquamarine;
+}
+
+
+/* We got some fancy selectors too which allows us to match certain 
+element[attrbute*="wiki"]: selects elements that have wiki anywhere in the value
+
+element[attribute^="#"]: selects elements that have attribute which start with #
+
+element[attribute$=".org"]: selects elements that have attribute which end with .org
+*/
+
+a[href*="wiki"] {
+    background-color: blueviolet;
+    color: wheat;
+}
+
+a[href^="#"]{
+    color: gold;
+}
+
+a[href$=".org"] {
+    color: green;
+}
+
+
+body {
+    font-family: Merriweather, serif;
+}
+
+/* We can select multiple elements, ids, classes using a comma between the selector  
+    Use this if we want to style elements in a similar way
+*/
+h1, h2, h3, h4, .score {
+    font-family: 'Work Sans', sans-serif;
+}
+
+#cast li span {
+    color: gray;
+    font-style: italic;
+}
+
+ol > li {
+    border: 1px solid red;
+}
+
+h4.score {
+    background-color: blueviolet;
+    box-sizing: border-box;
+    width: max-content;
+}

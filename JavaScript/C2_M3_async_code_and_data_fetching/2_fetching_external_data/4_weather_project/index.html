@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <script src="script.js" defer></script>
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: #333;
+            background: linear-gradient(90deg, #ff7e5f, #feb47b);
+        }
+
+        /* Card */
+        #container {
+            width: 100%;
+            max-width: 600px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background-color: whitesmoke;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Results area (filled in by script.js) */
+        #results {
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        #condition {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        #condition h3 {
+            font-size: 1.5rem;
+        }
+
+        #condition img {
+            width: 100px;
+        }
+
+        #weather {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        #weather p {
+            padding: 0.75rem;
+            background-color: white;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            white-space: pre-line; /* respects the \n in the City text */
+        }
+
+        /* Search bar */
+        #details {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        #details input,
+        #details button {
+            padding: 0.75rem 1rem;
+            font: inherit;
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+        }
+
+        #details input {
+            flex: 1;
+            min-width: 0;
+        }
+
+        #details input:focus {
+            outline: 2px solid #ff7e5f;
+            border-color: transparent;
+        }
+
+        #details button {
+            background-color: #ff7e5f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #details button:hover {
+            background-color: #f26a4b;
+        }
+
+        /* Phones */
+        @media (max-width: 500px) {
+            #container {
+                padding: 1rem;
+            }
+
+            #weather {
+                grid-template-columns: 1fr;
+            }
+
+            #details {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="results"></div>
+        <div id="details">
+            <input type="text" id="address" placeholder="Enter a city">
+            <button type="button" id="getWeather">Get weather</button>
+        </div>
+    </div>
+</body>
+</html>

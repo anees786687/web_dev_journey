@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>8&period; The &DiacriticalGrave;this&DiacriticalGrave; keyword</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <span id="markdown-mermaid" aria-hidden="true" data-config="{&quot;darkModeTheme&quot;:&quot;vscode&quot;,&quot;lightModeTheme&quot;:&quot;vscode&quot;,&quot;maxTextSize&quot;:50000,&quot;clickDrag&quot;:&quot;alt&quot;,&quot;showControls&quot;:&quot;onHoverOrFocus&quot;,&quot;resizable&quot;:true,&quot;maxHeight&quot;:&quot;&quot;}"></span>
+				<h1 id="8-the-this-keyword">8. The <code>this</code> keyword</h1>
+<p><code>this</code> refers to &quot;the object the code is running for&quot;. It's how a method reads the other
+properties of its own object (<code>this.name</code>). The confusing part is that <strong>regular functions and
+arrow functions decide what <code>this</code> is in different ways</strong>.</p>
+<h2 id="files">Files</h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="script.js">script.js</a></td>
+<td>A regular method vs an arrow function on an object, why the arrow version loses <code>this</code>, and where arrows are the right choice (callbacks inside a method)</td>
+</tr>
+<tr>
+<td><a href="index.html">index.html</a></td>
+<td>Loads the script so you can run it in the browser</td>
+</tr>
+</tbody>
+</table>
+<h2 id="how-to-run">How to run</h2>
+<ul>
+<li><strong>Browser:</strong> open <code>index.html</code>, then press <code>F12</code> and go to the <em>Console</em> tab.</li>
+<li><strong>Node.js:</strong> <code>node script.js</code></li>
+</ul>
+<h2 id="key-ideas">Key ideas</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Regular function / method</th>
+<th>Arrow function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What is <code>this</code>?</td>
+<td>Decided by <strong>how it is called</strong>: in <code>obj.method()</code>, <code>this</code> is <code>obj</code></td>
+<td>Taken from the code <strong>around</strong> it (where it was written)</td>
+</tr>
+<tr>
+<td>As an object method</td>
+<td>✅ Use this</td>
+<td>⚠️ <code>this</code> is not the object</td>
+</tr>
+<tr>
+<td>As a callback inside a method</td>
+<td>⚠️ <code>this</code> is lost</td>
+<td>✅ Keeps the method's <code>this</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>An object literal <code>{ ... }</code> does <strong>not</strong> create its own <code>this</code>. An arrow function written directly inside one uses the <code>this</code> from outside the object.</li>
+<li>What <code>this</code> is at the top level of a file depends on how the file runs: <code>window</code> in a classic browser <code>&lt;script&gt;</code>, <code>{}</code> in a Node.js file, and <code>undefined</code> in an ES module.</li>
+<li>If you need to pass a regular method somewhere else, lock its <code>this</code> with <code>.bind(obj)</code> (see section 9 of <a href="../JS_and_DOM/objects.js">objects.js</a>).</li>
+</ul>
+<h2 id="try-it">Try it</h2>
+<ol>
+<li>Change <code>someFunc</code> in <code>script.js</code> into a regular method so it prints <code>Anees 34</code>.</li>
+<li>Fix <code>listPlayersBroken</code> with <code>.bind(this)</code> instead of an arrow function.</li>
+<li>Add <code>type=&quot;module&quot;</code> to the <code>&lt;script&gt;</code> tag in <code>index.html</code> and reload. What changes, and why?</li>
+</ol>
+<hr>
+<p><a href="../call_stacks/">← 7. The call stack</a> · <strong>Next:</strong> <a href="../projects/">Projects →</a></p>
+
+            
+            
+        </body>
+        </html>

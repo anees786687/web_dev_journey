@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="script.js" defer></script>
+    <style>
+        ul#contextmenu {
+            list-style: none;
+            position: absolute;
+            display: none;
+            margin: 0;
+            padding: 0;
+            
+        }
+        ul#contextmenu li {
+            border: 1px solid black;
+            width: max-content;
+            background-color: white;
+        }
+
+        ul#contextmenu li:hover{
+            background-color: lightblue;
+            cursor: pointer;
+
+        }
+        .highlight {
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga earum, voluptatibus a explicabo magnam culpa deserunt rerum aspernatur quod maxime molestias asperiores neque sequi nobis ut corporis ipsum quas architecto.</p>
+    <!-- Creating element for custom context menu -->
+    <ul id="contextmenu">
+        <li id="share">Share</li>
+        <li id="translate">Translate</li>
+        <li id="highlight">highlight</li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- DO NOT MODIFY THIS FILE. EDIT main.js INSTEAD. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 1</title>
+  <script src="main.js" defer></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 50px 40px;
+      max-width: 700px;
+      width: 100%;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+      font-size: 36px;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    #quoteContainer {
+      min-height: 200px;
+      padding: 30px;
+      margin-bottom: 30px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease;
+    }
+
+    #quoteContainer.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #quoteText {
+      font-size: 24px;
+      line-height: 1.6;
+      color: #333;
+      font-style: italic;
+      margin-bottom: 20px;
+      min-height: 80px;
+    }
+
+    #quoteText::before {
+      content: '"';
+      font-size: 48px;
+      color: #667eea;
+      margin-right: 10px;
+    }
+
+    #quoteText::after {
+      content: '"';
+      font-size: 48px;
+      color: #667eea;
+      margin-left: 10px;
+    }
+
+    #quoteAuthor {
+      font-size: 18px;
+      color: #667eea;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+    #loadingMessage {
+      color: #999;
+      font-size: 18px;
+      font-style: italic;
+      min-height: 30px;
+      margin: 20px 0;
+    }
+
+    #getQuoteButton {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    #getQuoteButton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    #getQuoteButton:active {
+      transform: translateY(0);
+    }
+
+    .icon {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .info {
+      margin-top: 30px;
+      padding: 20px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="icon">💡</div>
+    <h1>Daily Inspiration</h1>
+    <p class="subtitle">Get motivated with inspiring quotes</p>
+
+    <p id="loadingMessage"></p>
+
+    <div id="quoteContainer">
+      <p id="quoteText"></p>
+      <p id="quoteAuthor"></p>
+    </div>
+
+    <button id="getQuoteButton">Get New Quote</button>
+
+    <div class="info">
+      💡 <strong>Tip:</strong> Click the button to fetch a new inspirational quote. This demonstrates real-world use of Promises and the Fetch API!
+    </div>
+  </div>
+
+  
+</body>
+</html>

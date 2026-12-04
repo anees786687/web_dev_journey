@@ -1,0 +1,19 @@
+{
+  "name": "6_lets_build_vite_fireworks",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "fireworks-js": "^2.10.8"
+  }
+}

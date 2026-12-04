@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Script loading attributes
+
+        Further reading:
+        - [MDN: The script element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script)
+        - [MDN: script async](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#async)
+        - [MDN: script defer](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script#defer)
+        - [MDN: Populating the page, how browsers work](https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work)
+
+        HTML lets us control when scripts are downloaded and run, which matters a lot for how
+        quickly the page appears and whether the scripts work at all.
+
+        - When the browser reaches a plain script tag
+
+            <script src="code.js"></script>
+
+          it stops reading (parsing) the HTML, downloads code.js, runs it, and only then carries on
+          reading the rest of the HTML.
+
+          This is called "blocking": nothing below the tag is parsed or shown until the script has
+          been downloaded and run.
+
+        - Now say there are four script tags in the <head>:
+
+            <script src="library1.js"></script>
+            <script src="library2.js"></script>
+            <script src="library3.js"></script>
+            <script src="script.js"></script>
+
+          The page content (in the <body>, below them) cannot be shown until all four have been
+          downloaded and run. The order is:
+
+            download library1.js, run it
+            download library2.js, run it
+            download library3.js, run it
+            download script.js,   run it
+            render the HTML content        <- the user finally sees something
+
+        Modern browsers try to speed this up by looking ahead and downloading several files at the
+        same time. But each script must still run in order, and the HTML below them still cannot be
+        parsed until they have all run, so the page is still delayed.
+
+        Two attributes of the script tag solve this: `async` and `defer`.
+    -->
+
+    <!-- The async attribute
+
+        - The script downloads in the background while the browser keeps parsing the HTML (and
+          downloading other files). The script runs as soon as its download finishes.
+
+        - The page content can appear without waiting for the downloads. But the run order is NOT
+          guaranteed: whichever script finishes downloading first runs first.
+
+        - Say script.js must run last because it uses the libraries. With async that is not
+          guaranteed. script.js is small and comes from our own server, so it will probably arrive
+          before a library coming from a CDN, run first, and fail.
+
+        - The order might look like this (it can differ on every page load):
+
+            render the HTML content
+            run script.js        <- smallest, arrived first
+            run library2.js
+            run library3.js
+            run library1.js      <- largest, arrived last
+
+        - In the commented-out code below, both Lodash (from a CDN) and script.js use async.
+          This gives the error:
+
+            Uncaught ReferenceError: _ is not defined at script.js:2:24
+
+          because script.js ran before Lodash, even though its tag comes after the Lodash tag.
+
+        - The defer attribute solves this.
+    -->
+
+    <!-- <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js" async></script>
+    <script src="script.js" async></script> -->
+
+    <!-- The defer attribute
+
+        - Like async, the script downloads in the background while the browser keeps parsing the HTML.
+
+        - The key differences are:
+            - deferred scripts run in the order their tags appear in the HTML
+            - they only run after the whole HTML document has been parsed
+
+            start all four downloads, keep parsing the HTML (the content can appear)
+            (wait for the HTML to finish parsing and for every download to arrive)
+            run library1.js
+            run library2.js
+            run library3.js
+            run script.js
+
+        - The content can appear early AND script.js still runs last, after the libraries. That is
+          usually exactly what we want, which makes defer the sensible default.
+
+        - A bonus: because deferred scripts run after the HTML is parsed, script.js can safely find
+          the <p> in the <body>, even though the script tag is in the <head>.
+
+        - The code below now runs correctly:
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js" defer></script>
+    <script src="script.js" defer></script>
+
+    <!-- A catch with async and defer
+
+        Both attributes only work on scripts loaded with `src`. They are about downloading, so they
+        are ignored for code written directly inside the tag (an "inline" script).
+
+        Here `defer` on the second tag does nothing, because there is nothing to download:
+
+            <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js" defer></script>
+            <script defer>
+                const heading = document.querySelector('h1');
+
+                heading.innerText = _.shuffle([1, 2, 3, 4]);
+            </script>
+
+            <h1></h1>
+
+        The inline script runs immediately, as if `defer` were not there, which causes two problems:
+        - The <h1> has not been parsed yet, so `heading` is null.
+        - Lodash IS deferred, so it has not run yet and `_` does not exist.
+
+        The error you actually see is `ReferenceError: _ is not defined`, because JavaScript works
+        out the right-hand side `_.shuffle(...)` before it tries to set `innerText` on null. If `_`
+        did exist, you would get `TypeError: Cannot set properties of null (setting 'innerText')`
+        instead.
+    -->
+
+    <!-- When to use what
+
+        - `defer` when order matters, which is most of the time: a library and the code that uses it,
+          or several of your own files.
+        - `async` for a script that depends on nothing and that nothing depends on. Analytics is the
+          usual example.
+        - Neither, only when you genuinely need the script to run at that exact point in the page.
+
+        The advantage of both attributes is that JS downloads while the HTML is being parsed, so the
+        page appears sooner and feels faster.
+    -->
+</head>
+<body>
+    <h1>Hello!</h1>
+    <p>Some HTML content.</p>
+</body>
+</html>

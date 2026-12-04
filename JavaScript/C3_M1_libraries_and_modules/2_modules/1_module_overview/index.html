@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!--
+
+    - [MDN: JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules)
+    - [MDN: script type=module](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/module)
+    - [MDN: export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export)
+    - [MDN: import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+
+    As the codebase grows, we have to split it across multiple files. We can do this by making
+    separate script files and including each one with a <script> tag. All these scripts share
+    one common global scope. This sharing is convenient, right up until it becomes a problem.
+
+    Since the script files share one global scope, there can be a conflict if two or more
+    scripts use the same name for a variable or function.
+
+    The solution is to use modules, which give each script file its own private scope.
+
+    Modules allow us to organize code across multiple files and give us control over what is
+    shared between files.
+
+    Consider two JS files that are included using the script tag, where both files have a variable
+    with the same name (`count`). This is an issue because both files share the same global scope,
+    so adding an item to the cart could also increase the failed login count.
+    (In fact, because both use `let count`, the second file fails with
+    "Identifier 'count' has already been declared".)
+    -->
+    <!-- <script src="auth.js"></script>
+    <script src="cart.js"></script> -->
+
+    <!-- To overcome this issue of a shared global scope, we can make each file a module by adding
+    type="module" to its script tag. Each module gets its own private scope, so now we can use the
+    variable name `count` in both files without any worry of errors or overwriting.
+
+    Now anything that should be shared has to be shared deliberately. auth.js calls the
+    clear() function from cart.js, but it cannot use it directly because clear() is not defined
+    in auth.js. So we `export` the clear() function from cart.js and `import` it in auth.js.
+
+    Check the files for the syntax to do so.
+
+    One more thing: modules load their own dependencies. Since auth.js imports the clear()
+    function from cart.js, the browser automatically loads cart.js as well,
+    so <script src="cart.js" type="module"></script> is redundant and can be removed.
+
+    This is how real projects look: one script tag as an entry point, and a graph of modules
+    importing each other underneath it. You no longer list every file in your HTML and get the
+    order right by hand, which is a large part of why modules exist.
+
+    One more practical detail: a module script does not block parsing and does not run until the
+    document has been parsed. It behaves as though it had `defer` on it, without us writing it.
+
+    Also note: modules do not work when you open the HTML file directly (a file:// URL).
+    The page has to be served over http://, e.g. with VS Code's Live Server extension.
+    -->
+
+    <!-- <script src="cart.js" type="module"></script> -->
+    <script src="auth.js" type="module"></script>
+</head>
+<body>
+    
+</body>
+</html>

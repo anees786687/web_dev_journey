@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* height: 100vh; */
+        }
+        #shop-container {
+            width: 50vw;
+            align-self: center;
+            margin-top: 5rem;
+            border: 1px solid lightgray;
+        }
+        #shop-container-header {
+            background-color: rgb(235, 128, 235);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #shop-container-main {
+            display: flex;
+        }
+
+        #shop-container-product-list{
+            padding: 2rem;
+            width: 50%;
+            box-sizing: border-box;
+            text-align: center;
+            border-right: 0.5px solid lightgray;
+        }
+
+        #shop-container-cart {
+            padding: 1rem;
+            width: 50%;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+        }
+
+        .button {
+            width: inherit;
+            border: 1px solid rgb(39, 190, 240);
+            font-size: 1rem;
+            height: 3rem;
+            border-radius: 2rem;
+            cursor: pointer;
+        }
+
+        ul{
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        #shop-container-product-list ul{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: start;
+            height: max-content;
+            width: 100%;
+        }
+
+        #cart-list {
+            border-bottom: 1px solid gray;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 1fr 4rem min-content; /* name | price | trash icon */
+            align-items: start;
+            gap: 0.5rem;
+            margin: 1rem;
+        }
+
+        .cart-item span:nth-child(2) {
+            text-align: right;   /* right-align so the digits line up */
+        }
+
+        .cart-item input {
+            width: 2rem;
+        }
+
+        .cart-item i{
+            place-self: center;
+        }
+        #cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: larger;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="shop-container">
+        <div id="shop-container-header">
+            <h1>Tech Store</h1>
+            <p>Click a product to add its price to the total</p>
+        </div>
+
+        <div id="shop-container-main">
+            <div id="shop-container-product-list">
+                <h2>Available Products</h2>
+                <ul>
+                   
+                </ul>
+            </div>
+
+            <div id="shop-container-cart">
+                <div id="cart-list">
+                    <ul>
+                        <!-- <div class="cart-item">
+                            <span>Item name</span>
+                            <input type="number" name="quantity" id="quantity" value="0" min="0" step="1" >
+                            <i class="fa fa-trash-o" style="font-size:24px"></i>
+                        </div>
+
+                        <div class="cart-item">
+                            <span>Item name</span>
+                            <input type="number" name="quantity" id="quantity" value="0" min="0" step="1" >
+                            <i class="fa fa-trash-o" style="font-size:24px"></i>
+                        </div>
+
+                        <div class="cart-item">
+                            <span>Item name</span>
+                            <input type="number" name="quantity" id="quantity" value="0" min="0" step="1" >
+                            <i class="fa fa-trash-o" style="font-size:24px"></i>
+                        </div> -->
+                    </ul>
+                </div>
+
+                <div id="cart-total">
+                    <span>Total</span>
+                    <span id="total">$0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

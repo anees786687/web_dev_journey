@@ -1,0 +1,298 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Promise Chain Stepper</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: code on the left, live promise board on the right, narration + controls below; stacks on phones */
+:root {
+  --bg: #f4f6f9; --surface: #ffffff; --fg: #1b2230; --muted: #5d6778; --line: #d8dde6;
+  --accent: #3554d1; --accent-soft: #e6ebfc; --value: #a4500c; --ok: #1d7f54; --ok-soft: #e3f4ec;
+  --wait: #8a6a00; --wait-soft: #fbf3d6; --gone: #a33a3a;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #10131a; --surface: #171b24; --fg: #e3e7ef; --muted: #98a2b4; --line: #2a303d;
+  --accent: #8ea3ff; --accent-soft: #1f2744; --value: #f0a867; --ok: #55c892; --ok-soft: #17301f;
+  --wait: #e3c35a; --wait-soft: #2e2810; --gone: #f08a8a; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #10131a; --surface: #171b24; --fg: #e3e7ef; --muted: #98a2b4; --line: #2a303d;
+  --accent: #8ea3ff; --accent-soft: #1f2744; --value: #f0a867; --ok: #55c892; --ok-soft: #17301f;
+  --wait: #e3c35a; --wait-soft: #2e2810; --gone: #f08a8a; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 40px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+header h1 { font-size: 1.6rem; font-weight: 600; margin: 0 0 4px; text-wrap: balance; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); max-width: 70ch; }
+code, .mono { font-family: var(--mono); font-size: 0.86em; }
+.v { color: var(--value); font-family: var(--mono); }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+.label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; margin: 0 0 10px; }
+
+/* code */
+.code { overflow-x: auto; font-family: var(--mono); font-size: 0.82rem; line-height: 1.9; }
+.line { display: grid; grid-template-columns: 2.2em 1fr auto; gap: 10px; align-items: center; padding: 2px 8px; border-radius: 6px; white-space: pre; min-width: max-content; transition: background .2s; }
+.line .n { color: var(--muted); text-align: right; }
+.line .tag { font-size: 0.72rem; color: var(--muted); }
+.line.on { background: var(--accent-soft); }
+.line.on .n { color: var(--accent); }
+.kw { color: var(--accent); }
+.str { color: var(--value); }
+
+.subgrid { display: grid; gap: 16px; margin-top: 16px; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+@media (max-width: 520px) { .subgrid { grid-template-columns: minmax(0,1fr); } }
+
+/* running function */
+.scope-name { font-family: var(--mono); font-size: 0.85rem; font-weight: 600; margin-bottom: 8px; }
+.vars { display: grid; gap: 6px; }
+.var { display: flex; gap: 8px; align-items: baseline; font-family: var(--mono); font-size: 0.82rem; flex-wrap: wrap; }
+.var .k { color: var(--fg); }
+.var .note { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); }
+.empty { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+.gone { color: var(--gone); font-size: 0.82rem; }
+
+.console { font-family: var(--mono); font-size: 0.82rem; min-height: 1.6em; }
+.console .out::before { content: "› "; color: var(--muted); }
+
+/* promises */
+.board { display: grid; gap: 8px; }
+.p { display: grid; grid-template-columns: 2rem minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 8px;
+  border: 1.5px dashed var(--line); background: transparent; transition: border-color .25s, background .25s, opacity .25s; }
+.p.nested { margin-left: 2rem; }
+.p .id { width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-weight: 600; border: 1.5px solid var(--line); color: var(--muted); }
+.p .who { font-size: 0.82rem; color: var(--muted); }
+.p .val { font-family: var(--mono); font-size: 0.82rem; color: var(--value); overflow-wrap: anywhere; }
+.chip { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 99px; white-space: nowrap; color: var(--muted); border: 1px solid var(--line); }
+.p.none { opacity: .4; }
+.p.pending { border-style: dashed; border-color: var(--muted); }
+.p.waiting { border-style: solid; border-color: var(--wait); background: var(--wait-soft); }
+.p.waiting .chip { color: var(--wait); border-color: var(--wait); }
+.p.fulfilled { border-style: solid; border-color: var(--ok); background: var(--ok-soft); }
+.p.fulfilled .chip { color: var(--ok); border-color: var(--ok); }
+.p.fulfilled .id { border-color: var(--ok); color: var(--ok); }
+.p.hl { box-shadow: 0 0 0 3px var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.75rem; color: var(--muted); margin-top: 12px; }
+
+/* narration + controls */
+.story { display: grid; gap: 14px; }
+.story h2 { margin: 0; font-size: 1.1rem; font-weight: 600; text-wrap: balance; }
+.story p { margin: 0; max-width: 75ch; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+button { font: inherit; font-size: 0.9rem; font-weight: 500; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.count { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; margin-left: auto; }
+.dots { display: flex; gap: 5px; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); border: 0; padding: 0; }
+.dot.done { background: var(--muted); }
+.dot.cur { background: var(--accent); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Promise Chain Stepper</h1>
+    <p>Step through the chain that keeps <span class="v">'one'</span>, <span class="v">'two'</span> and <span class="v">'three'</span> by passing an array along. Watch which promise holds what, and which variables exist at each moment.</p>
+  </header>
+
+  <div class="grid">
+    <div>
+      <section class="panel" aria-label="Code">
+        <p class="label">The code</p>
+        <div class="code" id="code"></div>
+      </section>
+      <div class="subgrid">
+        <section class="panel" aria-label="Running now">
+          <p class="label">Running now · its variables</p>
+          <div id="scope"></div>
+        </section>
+        <section class="panel" aria-label="Console">
+          <p class="label">Console</p>
+          <div class="console" id="console"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="panel" aria-label="Promises">
+      <p class="label">Promises</p>
+      <div class="board" id="board"></div>
+      <div class="legend">
+        <span>Dashed = pending (empty)</span><span>Yellow = waiting on another promise</span><span>Green = fulfilled (holds a value)</span>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel story" aria-live="polite">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <div class="controls">
+      <button id="prev">← Back</button>
+      <button id="next" class="primary">Next →</button>
+      <button id="play">Play</button>
+      <button id="reset">Restart</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="dots" id="dots"></div>
+  </section>
+</div>
+
+<script>
+const CODE = [
+  { html: '<span class="kw">fetchFirst</span>()', tag: '→ A' },
+  { html: '  .then((value1) =&gt; <span class="kw">fetchSecond</span>().then((value2) =&gt; [value1, value2]))', tag: '→ B   (inner → P)' },
+  { html: '  .then(([value1, value2]) =&gt; <span class="kw">fetchThird</span>().then((value3) =&gt; [value1, value2, value3]))', tag: '→ C   (inner → Q)' },
+  { html: '  .then(([value1, value2, value3]) =&gt; console.log(value1 + <span class="str">\', \'</span> + value2 + <span class="str">\', \'</span> + value3))', tag: '→ D' },
+  { html: '  .catch((error) =&gt; console.log(error));', tag: '→ E' },
+];
+
+const PROMISES = [
+  { id: 'A', who: 'returned by fetchFirst()' },
+  { id: 'B', who: 'created by the 1st .then' },
+  { id: 'P', who: 'returned by step 1 (fetchSecond().then…)', nested: true },
+  { id: 'C', who: 'created by the 2nd .then' },
+  { id: 'Q', who: 'returned by step 2 (fetchThird().then…)', nested: true },
+  { id: 'D', who: 'created by the 3rd .then' },
+];
+
+const s1 = "'one'", arr2 = "['one', 'two']", arr3 = "['one', 'two', 'three']";
+const N = { state: 'none' }, PEND = { state: 'pending' };
+const F = v => ({ state: 'fulfilled', value: v });
+const W = on => ({ state: 'waiting', on });
+
+const STEPS = [
+  { title: 'The whole chain is built first', line: null,
+    text: 'When this code runs, every line runs once, top to bottom, straight away. Each call creates a promise. None of the callbacks run yet.',
+    p: { A: N, B: N, P: N, C: N, Q: N, D: N } },
+  { title: 'fetchFirst() returns promise A', line: 0,
+    text: 'fetchFirst() starts a 100ms timer and immediately returns promise A. A is empty (pending).',
+    p: { A: PEND, B: N, P: N, C: N, Q: N, D: N }, hl: 'A' },
+  { title: 'The first .then creates promise B', line: 1,
+    text: '.then(step1) is called on A. It stores step1 to run later and immediately returns a new, empty promise B.',
+    p: { A: PEND, B: PEND, P: N, C: N, Q: N, D: N }, hl: 'B' },
+  { title: 'The other .then calls create C and D', line: 3,
+    text: 'The same happens down the chain: .then(step2) on B returns C, .then(step3) on C returns D. All four promises now exist, all empty. Now nothing happens until a timer finishes.',
+    p: { A: PEND, B: PEND, P: N, C: PEND, Q: N, D: PEND }, hl: 'D' },
+  { title: "After 100ms, A holds 'one'", line: 0,
+    text: "fetchFirst's timer finishes and A is fulfilled with 'one'. Because step1 is attached to A, step1 gets called with A's value.",
+    p: { A: F(s1), B: PEND, P: N, C: PEND, Q: N, D: PEND }, hl: 'A' },
+  { title: "step1 runs with value1 = 'one'", line: 1,
+    text: "step1 is a normal function. Its parameter value1 is 'one'. This variable exists only while step1 runs (and for functions written inside it).",
+    scope: { name: 'step1', vars: [['value1', s1]] },
+    p: { A: F(s1), B: PEND, P: N, C: PEND, Q: N, D: PEND } },
+  { title: 'step1 returns promise P, so B waits for it', line: 1,
+    text: "step1 calls fetchSecond().then(inner). That gives back an empty promise P, and step1 returns P. Because step1 returned a promise, B doesn't fill yet. It waits for P. step1 has finished, but the inner callback was written inside it, so it still remembers value1 (closure).",
+    scope: { name: 'step1 has finished', gone: true, vars: [['value1', s1, 'kept only by the inner callback (closure)']] },
+    p: { A: F(s1), B: W('P'), P: PEND, C: PEND, Q: N, D: PEND }, hl: 'P' },
+  { title: "'two' arrives: the inner callback builds the array", line: 1,
+    text: "fetchSecond's timer finishes. The inner callback (value2) => [value1, value2] runs. It gets value2 = 'two' and reads value1 through the closure. It returns the array ['one', 'two'], so P now holds that array.",
+    scope: { name: 'inner callback of step1', vars: [['value1', s1, 'from closure'], ['value2', "'two'"]] },
+    p: { A: F(s1), B: W('P'), P: F(arr2), C: PEND, Q: N, D: PEND }, hl: 'P' },
+  { title: 'B takes P’s value', line: 1,
+    text: "P is fulfilled, so B (which was waiting for it) is fulfilled with the same value: ['one', 'two']. This array is the only thing that moves on. step1's variables are gone.",
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: PEND, Q: N, D: PEND }, hl: 'B' },
+  { title: 'step2 runs with the array', line: 2,
+    text: "step2 is attached to B, so it's called with B's value. ([value1, value2]) unpacks the array into NEW variables. They only share names with step1's variables.",
+    scope: { name: 'step2', vars: [['value1', s1, 'new variable, filled from the array'], ['value2', "'two'", 'new variable, filled from the array']] },
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: PEND, Q: N, D: PEND } },
+  { title: 'step2 returns promise Q, so C waits for it', line: 2,
+    text: 'Same trick: step2 calls fetchThird().then(inner) and returns the empty promise Q. C waits for Q. The inner callback remembers value1 and value2 through the closure.',
+    scope: { name: 'step2 has finished', gone: true, vars: [['value1', s1, 'kept by the inner callback'], ['value2', "'two'", 'kept by the inner callback']] },
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: W('Q'), Q: PEND, D: PEND }, hl: 'Q' },
+  { title: "'three' arrives: the array grows", line: 2,
+    text: "fetchThird's timer finishes. The inner callback gets value3 = 'three' and returns ['one', 'two', 'three']. Q now holds that array.",
+    scope: { name: 'inner callback of step2', vars: [['value1', s1, 'from closure'], ['value2', "'two'", 'from closure'], ['value3', "'three'"]] },
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: W('Q'), Q: F(arr3), D: PEND }, hl: 'Q' },
+  { title: 'C takes Q’s value', line: 2,
+    text: "Q is fulfilled, so C is fulfilled with the same array: ['one', 'two', 'three'].",
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: F(arr3), Q: F(arr3), D: PEND }, hl: 'C' },
+  { title: 'step3 unpacks the array and logs it', line: 3,
+    text: "step3 is attached to C, so it's called with the array. It unpacks it into new variables and logs all three. It never saw step1's or step2's variables. It only got the array.",
+    scope: { name: 'step3', vars: [['value1', s1], ['value2', "'two'"], ['value3', "'three'"]] },
+    log: true,
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: F(arr3), Q: F(arr3), D: PEND } },
+  { title: 'D holds undefined, and the chain is done', line: 3,
+    text: "console.log returns undefined, so step3 returns undefined and D is fulfilled with it. Nothing failed, so the .catch never runs. In short: variables don't survive between steps. Only the returned value moves on, so anything you need later has to be inside it.",
+    log: true,
+    p: { A: F(s1), B: F(arr2), P: F(arr2), C: F(arr3), Q: F(arr3), D: F('undefined') }, hl: 'D' },
+];
+
+const $ = id => document.getElementById(id);
+let i = 0, timer = null;
+
+$('code').innerHTML = CODE.map((l, k) =>
+  `<div class="line" data-k="${k}"><span class="n">${k + 1}</span><span>${l.html}</span><span class="tag">${l.tag}</span></div>`).join('');
+$('dots').innerHTML = STEPS.map((_, k) => `<button class="dot" data-k="${k}" aria-label="Go to step ${k + 1}"></button>`).join('');
+
+function chip(p) {
+  if (p.state === 'none') return 'not created';
+  if (p.state === 'pending') return 'pending';
+  if (p.state === 'waiting') return 'waiting for ' + p.on;
+  return 'fulfilled';
+}
+
+function render() {
+  const s = STEPS[i];
+  document.querySelectorAll('.line').forEach(el => el.classList.toggle('on', +el.dataset.k === s.line));
+
+  $('board').innerHTML = PROMISES.map(d => {
+    const p = s.p[d.id];
+    const val = p.state === 'fulfilled' ? `<div class="val">holds ${p.value}</div>` : '';
+    return `<div class="p ${p.state}${d.nested ? ' nested' : ''}${s.hl === d.id ? ' hl' : ''}">
+      <span class="id">${d.id}</span>
+      <div><div class="who">${d.who}</div>${val}</div>
+      <span class="chip">${chip(p)}</span></div>`;
+  }).join('');
+
+  if (!s.scope) {
+    $('scope').innerHTML = '<div class="empty">No callback is running. Waiting for a promise to fill.</div>';
+  } else {
+    const vars = s.scope.vars.map(([k, v, note]) =>
+      `<div class="var"><span class="k">${k}</span>=<span class="v">${v}</span>${note ? `<span class="note">${note}</span>` : ''}</div>`).join('');
+    $('scope').innerHTML = `<div class="scope-name">${s.scope.name}</div>` +
+      (s.scope.gone ? '<div class="gone">Its own variables are gone, except:</div>' : '') +
+      `<div class="vars">${vars}</div>`;
+  }
+
+  $('console').innerHTML = s.log ? '<div class="out">one, two, three</div>' : '<div class="empty">Nothing logged yet</div>';
+  $('title').textContent = s.title;
+  $('text').textContent = s.text;
+  $('count').textContent = `Step ${i + 1} of ${STEPS.length}`;
+  $('prev').disabled = i === 0;
+  $('next').disabled = i === STEPS.length - 1;
+  document.querySelectorAll('.dot').forEach(el => {
+    const k = +el.dataset.k;
+    el.classList.toggle('cur', k === i);
+    el.classList.toggle('done', k < i);
+  });
+}
+
+function go(k) { i = Math.max(0, Math.min(STEPS.length - 1, k)); render(); }
+function stop() { clearInterval(timer); timer = null; $('play').textContent = 'Play'; }
+
+$('next').onclick = () => { stop(); go(i + 1); };
+$('prev').onclick = () => { stop(); go(i - 1); };
+$('reset').onclick = () => { stop(); go(0); };
+$('dots').onclick = e => { if (e.target.dataset.k) { stop(); go(+e.target.dataset.k); } };
+$('play').onclick = () => {
+  if (timer) return stop();
+  if (i === STEPS.length - 1) go(0);
+  $('play').textContent = 'Pause';
+  timer = setInterval(() => { if (i >= STEPS.length - 1) stop(); else go(i + 1); }, 3200);
+};
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { stop(); go(i + 1); }
+  if (e.key === 'ArrowLeft') { stop(); go(i - 1); }
+});
+render();
+</script>
+
+</body></html>
