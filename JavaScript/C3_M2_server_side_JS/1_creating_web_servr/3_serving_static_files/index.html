@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <!--
+        Every file linked below is a separate request to our server.
+        Open the Network tab in dev tools and reload to see them arrive one by one.
+        `defer` makes the script run only after the HTML has been parsed,
+        so document.querySelector can find the <img> and <button> below.
+    -->
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <img src="./dog.jpeg" alt="A dog" id="animal">
+    <!-- script.js swaps the image to cat.jpeg when this is clicked, which triggers one more request -->
+    <button id="changeAnimal">I like cats</button>
+    <a href="./about.html">About Us!</a>
+</body>
+</html>

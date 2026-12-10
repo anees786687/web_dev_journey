@@ -73,12 +73,29 @@
 // Usage: utils.add(...), utils.sub(...), etc.
 import * as utils from './utils.js';
 
-// Import ONLY the shuffle function from lodash, not the whole library.
-// Lodash is an older-style (CommonJS) package, so webpack can't tree-shake it:
-// `import pkg from 'lodash'` would put all of lodash (~70 KB) into the bundle
-// even though we only use one function. Importing from 'lodash/shuffle.js'
-// keeps the bundle much smaller.
-// (The `.js` extension is required because package.json has "type": "module".)
+/**
+ * ---------- Importing from lodash: three ways ----------
+ *
+ *   Import                                     | Braces? | Bundle size
+ *   -------------------------------------------|---------|----------------------
+ *   import shuffle from 'lodash/shuffle.js'    | no      | small
+ *   import { shuffle } from 'lodash'           | yes     | large (all of lodash)
+ *   import { shuffle } from 'lodash-es'        | yes     | small
+ *
+ * - `lodash` is an older-style (CommonJS) package. Webpack can't tree-shake it,
+ *   so importing from 'lodash' puts the whole library (~70 KB) in the bundle,
+ *   even if we use only one function.
+ * - 'lodash/shuffle.js' is a file holding just that one function as its
+ *   DEFAULT export, so no curly braces, and one import line per function.
+ *   (The `.js` ending is required because package.json has "type": "module".)
+ * - `lodash-es` is the same library written with modern `export` syntax.
+ *   Webpack CAN tree-shake it, so we can use NAMED imports (curly braces) and
+ *   only the functions we name end up in the bundle:
+ *
+ *       import { shuffle, chunk, uniq } from 'lodash-es';
+ *
+ * This project uses lodash-es (installed with `npm i lodash-es`).
+ */
 import {shuffle} from 'lodash-es';
 
 const a = 19;

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <!--
+        Every file linked below is a separate request to our server.
+        Open the Network tab in dev tools and reload to see them arrive one by one.
+        `defer` makes the script run only after the HTML has been parsed,
+        so document.querySelector can find the <img> and <button> below.
+    -->
+    <script src="./script.js" defer></script>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <img src="./dog.jpeg" alt="A dog" id="animal">
+    <!-- script.js swaps the image to cat.jpeg when this is clicked, which triggers one more request -->
+    <button id="changeAnimal">I like cats</button>
+    <a href="./about.html">About Us!</a>
+    <!--
+        The server doesn't put the count into this HTML; index.html is a static file.
+        Instead, script.js fetches the number from the /getHitCount endpoint and fills in the <span>.
+        "…" is shown until that request finishes.
+    -->
+    <p>Hit Counter: <span id="hitCounter">…</span></p>
+    <!--
+        Typing here and clicking "Create file" makes script.js send the text to the server in a POST request.
+        The server saves it to public/something.txt; open /something.txt (a GET) to see what was saved.
+        The server's reply ("File created", or an error) is shown in the <p> below, which starts out
+        `hidden` and is shown and hidden again by script.js.
+    -->
+    <label for="data">Text to save:</label>
+    <textarea name="data" id="data" cols="60" rows="10"></textarea>
+    <button id="createFile">Create file</button>
+    <p id="written" hidden></p>
+</body>
+</html>

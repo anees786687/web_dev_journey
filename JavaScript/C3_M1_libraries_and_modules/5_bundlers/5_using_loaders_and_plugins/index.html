@@ -1,0 +1,29 @@
+<%
+/*
+    This is a TEMPLATE for html-webpack-plugin (see `plugins` in webpack.config.cjs),
+    not the page to open in the browser.
+
+    When you run `npx webpack`, the plugin copies this file to output/index.html and:
+      - fills in the placeholder inside <title> with the `title` option from the config
+      - adds the <script> tag for the bundle (output.js) by itself
+
+    So there is NO <script> tag here. Writing one by hand would load the bundle
+    a second time (and from the wrong path).
+
+    Open output/index.html in the browser, not this file.
+
+    Why this comment is inside template tags and not an HTML comment:
+    the plugin runs this code block and outputs nothing, so the comment does not
+    appear in the generated page. An HTML comment would be copied over as-is.
+*/
+%><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+</head>
+<body>
+    <h1>Hi man!</h1>
+</body>
+</html>

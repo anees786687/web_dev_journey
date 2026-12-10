@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimizing your bundle</title>
+
+    <!--
+        lodash from a CDN. It creates the global variable `_`, which our bundle
+        uses because lodash is listed in `externals` in webpack.config.cjs.
+
+        This is a template: html-webpack-plugin copies it to dist/index.html and
+        adds <script defer src="main.js"> AFTER this tag. That order matters:
+        lodash must load first, so `_` exists when our code runs.
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.18.1/lodash.min.js"></script>
+</head>
+<body>
+    <button id="confetti">YAY!</button>
+</body>
+</html>

@@ -1,6 +1,6 @@
 /**
- * Small math helpers, imported by index.js.
- * Webpack follows the `import` in index.js to this file and includes it in the bundle.
+ * Small math helpers, imported by my_file.js (the entry point).
+ * Webpack follows the `import` in my_file.js to this file and includes it in the bundle.
  */
 
 function add(a, b) {
