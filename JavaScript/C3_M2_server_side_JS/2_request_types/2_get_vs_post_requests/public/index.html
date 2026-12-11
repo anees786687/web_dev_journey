@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- These paths ("script.js", "style.css") make the browser send extra
+         GET requests, which simple_server.js answers from the /public folder.
+         "defer" = run the script only after the HTML has been fully parsed,
+         so document.getElementById(...) can find the elements. -->
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Not connected to any JavaScript yet -->
+    <button id="checkQueryButton">Check Query</button>
+    <div id="formContainer">
+        <h2>Registration</h2>
+        <!-- action + method say where the browser would send the form by itself
+             (a POST to /add_user). script.js stops that with preventDefault()
+             and sends JSON with fetch instead. -->
+        <form action="/add_user" method="post">
+            <!-- Laid out as a 2-column grid in style.css: labels | inputs.
+                 Each label's "for" matches an input's "id", so clicking the
+                 label focuses that input. -->
+            <div id="studentInfo">
+                <!-- "required" = the browser won't let the form submit if it's empty -->
+                <label for="fName">First Name:</label>
+                <input type="text" name="fName" id="fName" required>
+
+                <label for="lName">Last Name:</label>
+                <input type="text" name="lName" id="lName" required>
+
+                <!-- type="email" gives a basic email check; "pattern" (a regular
+                     expression) adds a stricter one, e.g. it requires a ".com"-style ending -->
+                <label for="userEmail">Email:</label>
+                <input type="email" name="userEmail" id="userEmail"
+                       pattern="[a-zA-Z0-9_.%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}" required>
+
+                <!-- Exactly 10 digits: maxlength stops typing past 10,
+                     pattern [0-9]{10} rejects anything that isn't 10 digits -->
+                <label for="phone">Contact Number</label>
+                <input type="tel" name="phone" id="phone" maxlength="10" pattern="[0-9]{10}" required>
+
+                <!-- Radio buttons with the same "name" form one group, so only one
+                     can be selected. role="radiogroup" + aria-labelledby tell screen
+                     readers that "Gender:" is the label for the whole group. -->
+                <span id="gender-choice">Gender: </span>
+                <div id="genderChoice" role="radiogroup" aria-labelledby="gender-choice">
+                    <label for="genderMale"><input type="radio" name="gender" id="genderMale" value="Male" required> Male</label>
+                    <label for="genderFemale"><input type="radio" name="gender" id="genderFemale" value="Female" required> Female</label>
+
+                </div>
+                <!-- The first option has value="" so "required" forces the user
+                     to pick a real course. The "value" (e.g. "CS") is what gets
+                     sent to the server, not the visible text. -->
+                <label for="interestedCourse">Course of Interest:</label>
+                <select name="interestedCourse" id="interestedCourse" required>
+                    <option value="">Select a course</option>
+                    <option value="CS">Computer Science Engineering</option>
+                    <option value="EXTC">Electronics and Telecommunication Engineering</option>
+                    <option value="MECH">Mechanical Engineering</option>
+                </select>
+            </div>
+
+            <!-- type="submit" triggers the form's 'submit' event (handled in script.js) -->
+            <button type="submit">Submit</button>
+        </form>
+        <!-- Empty at first. script.js puts the server's reply here. -->
+        <p id="submitFeedback"></p>
+    </div>
+</body>
+</html>

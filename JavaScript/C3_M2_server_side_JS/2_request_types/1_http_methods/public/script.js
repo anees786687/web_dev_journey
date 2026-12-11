@@ -101,7 +101,8 @@ createFile.addEventListener('click', () => {
             // .finally runs after success OR failure, so the message is hidden after 3 seconds either way.
             //
             // If a previous click's timer is still waiting, cancel it first. Otherwise it would fire early and
-            // hide THIS message after less than 3 seconds. clearTimeout(null) is harmless, so no `if` is needed.
+            // hide the new message (of the second click) after less than 3 seconds. 
+            // clearTimeout(null) is harmless, so no `if` is needed.
             clearTimeout(hideTimerID);
             hideTimerID = setTimeout(() => {
                 statusMessage.hidden = true;

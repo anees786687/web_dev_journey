@@ -1,0 +1,87 @@
+/* Remove the browser's default spacing on every element,
+   so all spacing below is set on purpose */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/* Page layout: stack the button and the form vertically,
+   centered both ways in a full-screen-tall body */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;   /* vertical centering (main axis = column) */
+    align-items: center;       /* horizontal centering */
+    height: 100vh;             /* 100% of the viewport (window) height */
+    gap: 50px;                 /* space between the button and the form box */
+}
+
+/* The "Check Query" button at the top */
+#checkQueryButton{
+    width: 50%;
+    height: 4rem;
+    align-self: center;
+    margin-top: 5px;
+}
+
+/* The bordered box around the whole registration form */
+#formContainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: max-content;       /* only as tall as its content */
+    padding: 1rem;
+    border: 2px solid black;
+    gap: 0.76rem;
+}
+
+/* "Registration" heading */
+h2 {
+    width: 100%;
+    text-align: center;
+    margin: 0.5rem;
+}
+
+/* The form itself: the fields block on top, the submit button below */
+#formContainer form {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Submit button: half width, centered */
+#formContainer form button {
+    width: 50%;
+    align-self: center;
+    margin-top: 5px;
+}
+
+/* Two-column grid: labels on the left, inputs on the right.
+   max-content = the left column is as wide as the longest label;
+   1fr = the right column takes all the remaining space */
+#formContainer form #studentInfo{
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 5px;
+}
+
+/* Each radio button and its text, lined up vertically centered */
+#genderChoice label{
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Put the Male / Female options side by side */
+#genderChoice {
+    display: flex;
+    gap: 13px;
+}
+
+/* The server's reply message shown under the form (e.g. "User registered") */
+#submitFeedback{
+    margin-top: 10px;
+    font-weight: 600;          /* semi-bold */
+    color: green;
+}
